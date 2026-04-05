@@ -330,16 +330,15 @@ New to browser automation or MCP? Follow this suggested learning order:
 
 ---
 
-## 📘 Usage Guide & Scenarios
+## 📘 Documentation
 
-For detailed, real-world use cases including:
-- **AI Exploratory Testing** (no code required)
-- **Negative Login Testing** (invalid credential handling)
-- **Signup Registration Flows**
-- **Visual Regression Monitoring**
-- **Data Extraction via `evaluate`**
+To get the most out of this project with AI agents, refer to these dedicated guides:
 
-👉 **See [usage_guide.md](./usage_guide.md)**
+| Guide | Purpose | Link |
+| :--- | :--- | :--- |
+| **🚀 AI Agent Prompts** | Master templates for Claude, ChatGPT, and Copilot | [**`ai-agent-prompts.md`**](./prompts/ai-agent-prompts.md) |
+| **🤖 Copilot Integration** | Using GitHub Copilot as the "Brain" and MCP as the "Body" | [**`copilot_guide.md`**](./copilot_guide.md) |
+| **📈 Usage scenarios** | Real-world use cases (E2E Testing, Data Extraction) | [**`usage_guide.md`**](./usage_guide.md) |
 
 ---
 
