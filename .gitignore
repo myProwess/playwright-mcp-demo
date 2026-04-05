@@ -1,0 +1,7 @@
+logs/
+dist/
+node_modules/
+artifacts/
+test-report/
+*.env
+.env.local

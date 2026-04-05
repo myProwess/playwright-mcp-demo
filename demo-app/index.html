@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Demo App — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">⚡</span>
+      <span>MCP Demo</span>
+    </div>
+    <div class="nav-links">
+      <a href="/index" class="active">Home</a>
+      <a href="/login">Login</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/dashboard">Dashboard</a>
+    </div>
+  </nav>
+
+  <main class="hero">
+    <div class="hero-content">
+      <div class="badge">AI Automation Bridge</div>
+      <h1>Playwright MCP Server</h1>
+      <p class="hero-sub">
+        A lightweight automation bridge for AI agents. Claude, ChatGPT, and
+        GitHub Copilot can trigger browser automation using structured prompts.
+      </p>
+      <div class="hero-actions">
+        <a href="login.html" class="btn btn-primary" id="get-started-btn">Get Started →</a>
+        <a href="http://localhost:4000/health" target="_blank" class="btn btn-outline" id="health-btn">
+          Server Health
+        </a>
+      </div>
+    </div>
+    <div class="hero-graphic">
+      <div class="code-card" id="code-card">
+        <div class="code-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="file-tag">POST /execute</span>
+        </div>
+        <pre class="code-body"><span class="c-brace">{</span>
+  <span class="c-key">"action"</span>: <span class="c-str">"login"</span>,
+  <span class="c-key">"url"</span>: <span class="c-str">"http://localhost:3000"</span>,
+  <span class="c-key">"steps"</span>: <span class="c-brace">[</span>
+    <span class="c-brace">{</span>
+      <span class="c-key">"type"</span>: <span class="c-str">"fill"</span>,
+      <span class="c-key">"selector"</span>: <span class="c-str">"#username"</span>,
+      <span class="c-key">"value"</span>: <span class="c-str">"admin"</span>
+    <span class="c-brace">}</span>
+  <span class="c-brace">]</span>
+<span class="c-brace">}</span></pre>
+      </div>
+    </div>
+  </main>
+
+  <section class="features">
+    <h2>Core Features</h2>
+    <div class="feature-grid">
+      <div class="feature-card" id="feature-mcp">
+        <div class="feature-icon">🧠</div>
+        <h3>MCP Server</h3>
+        <p>JSON-based command API that translates structured prompts into Playwright actions.</p>
+      </div>
+      <div class="feature-card" id="feature-playwright">
+        <div class="feature-icon">🎭</div>
+        <h3>Playwright Engine</h3>
+        <p>Chromium-powered automation with heading/headless modes, screenshots, and video capture.</p>
+      </div>
+      <div class="feature-card" id="feature-healing">
+        <div class="feature-icon">🔧</div>
+        <h3>Self-Healing Selectors</h3>
+        <p>Fallback selector strategies automatically try alternatives when primary selectors fail.</p>
+      </div>
+      <div class="feature-card" id="feature-sessions">
+        <div class="feature-icon">🔌</div>
+        <h3>Session Persistence</h3>
+        <p>Maintain stateful browser sessions across multiple AI agent requests.</p>
+      </div>
+      <div class="feature-card" id="feature-ws">
+        <div class="feature-icon">📡</div>
+        <h3>WebSocket Events</h3>
+        <p>Real-time step progress events streamed to connected clients via WebSocket.</p>
+      </div>
+      <div class="feature-card" id="feature-copilot">
+        <div class="feature-icon">🤖</div>
+        <h3>Copilot Optimized</h3>
+        <p>JSDoc-annotated codebase with intent comments designed for GitHub Copilot suggestions.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

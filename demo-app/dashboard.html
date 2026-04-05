@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Demo App — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">⚡</span>
+      <span>MCP Demo</span>
+    </div>
+    <div class="nav-links">
+      <a href="/index">Home</a>
+      <a href="/login">Login</a>
+      <a href="/dashboard" class="active">Dashboard</a>
+      <button id="logoutBtn" class="btn btn-sm btn-outline">Logout</button>
+    </div>
+  </nav>
+
+  <main class="dashboard">
+    <div class="dash-header">
+      <div>
+        <h1 id="dashboard">Welcome back, <span id="currentUser">User</span>! 👋</h1>
+        <p class="subtitle">Playwright MCP Server — Automation Dashboard</p>
+      </div>
+      <div class="status-badge">
+        <span class="status-dot" id="serverStatus"></span>
+        <span id="serverStatusText">Checking server...</span>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-grid">
+      <div class="stat-card" id="stat-executions">
+        <div class="stat-icon">🚀</div>
+        <div class="stat-info">
+          <div class="stat-value" id="execCount">0</div>
+          <div class="stat-label">Total Executions</div>
+        </div>
+      </div>
+      <div class="stat-card" id="stat-success">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <div class="stat-value" id="successCount">0</div>
+          <div class="stat-label">Successful</div>
+        </div>
+      </div>
+      <div class="stat-card" id="stat-sessions">
+        <div class="stat-icon">🔌</div>
+        <div class="stat-info">
+          <div class="stat-value" id="sessionCount">0</div>
+          <div class="stat-label">Active Sessions</div>
+        </div>
+      </div>
+      <div class="stat-card" id="stat-uptime">
+        <div class="stat-icon">⏱</div>
+        <div class="stat-info">
+          <div class="stat-value" id="uptime">—</div>
+          <div class="stat-label">Server Uptime</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="dash-grid">
+
+      <!-- Left: Quick Automation Tester -->
+      <section class="card" id="automation-tester">
+        <h2>🧪 Quick MCP Tester</h2>
+        <p>Send a test automation request directly to the MCP server.</p>
+
+        <div class="form-group">
+          <label for="testAction">Action Label</label>
+          <input type="text" id="testAction" value="login_test" placeholder="e.g. login_test" />
+        </div>
+        <div class="form-group">
+          <label for="testUrl">Target URL</label>
+          <input type="url" id="testUrl" value="http://localhost:3000/login" placeholder="http://..." />
+        </div>
+        <div class="form-group">
+          <label for="testSteps">Steps (JSON Array)</label>
+          <textarea id="testSteps" rows="8" spellcheck="false">[
+  { "type": "fill", "selector": "#username", "value": "admin", "label": "Fill username" },
+  { "type": "fill", "selector": "#password", "value": "admin123", "label": "Fill password" },
+  { "type": "click", "selector": "#loginBtn", "label": "Click login" }
+]</textarea>
+        </div>
+        <div class="form-row">
+          <label class="toggle-label">
+            <input type="checkbox" id="headedMode" />
+            <span>Headed mode</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="videoMode" />
+            <span>Record video</span>
+          </label>
+          <label class="toggle-label" title="Stream live browser screenshots">
+            <input type="checkbox" id="liveView" checked />
+            <span>Live Mode</span>
+          </label>
+          <label class="toggle-label" title="Generate Playwright trace file">
+            <input type="checkbox" id="traceMode" />
+            <span>Trace</span>
+          </label>
+        </div>
+        <button id="runAutomation" class="btn btn-primary">▶ Run Automation</button>
+
+        <!-- Live View Frame -->
+        <div id="liveViewContainer" class="live-view-panel hidden">
+          <img id="liveViewImg" class="live-view-frame" src="" alt="Live Stream" />
+          <div class="live-view-overlay">
+            <span class="live-dot"></span>
+            <span id="liveStatus">LIVE STREAM</span>
+          </div>
+        </div>
+
+        <div id="automationResult" class="result-box hidden"></div>
+      </section>
+
+      <!-- Right: Feedback Form -->
+      <section class="card" id="feedback-section">
+        <h2>💬 Feedback Form</h2>
+        <p>Submit a feedback entry — automatable via MCP.</p>
+
+        <form id="feedbackForm" class="auth-form">
+          <div class="form-group">
+            <label for="feedbackName">Your Name</label>
+            <input type="text" id="feedbackName" placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label for="feedbackEmail">Email</label>
+            <input type="email" id="feedbackEmail" placeholder="john@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="feedbackRating">Rating</label>
+            <select id="feedbackRating">
+              <option value="">-- Select rating --</option>
+              <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+              <option value="4">⭐⭐⭐⭐ Good</option>
+              <option value="3">⭐⭐⭐ Neutral</option>
+              <option value="2">⭐⭐ Poor</option>
+              <option value="1">⭐ Very Poor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="feedbackText">Message</label>
+            <textarea id="feedbackText" rows="4" placeholder="Enter your feedback..."></textarea>
+          </div>
+          <button type="submit" id="submitFeedback" class="btn btn-primary btn-full">
+            Submit Feedback
+          </button>
+        </form>
+
+        <div id="feedbackResult" class="result-box hidden"></div>
+      </section>
+    </div>
+
+    <!-- Recent Activity Log -->
+    <section class="card" id="activity-log">
+      <div class="card-header-row">
+        <h2>📋 Activity Log</h2>
+        <button id="clearLog" class="btn btn-outline btn-sm">Clear</button>
+      </div>
+      <div id="logEntries" class="log-entries">
+        <p class="log-empty">No activity yet. Run an automation or submit the feedback form.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ─── Auth guard ────────────────────────────────────────────────────────────
+    const user = sessionStorage.getItem('mcp_user') || 'Guest';
+    document.getElementById('currentUser').textContent = user;
+
+    // ─── Server health poll ────────────────────────────────────────────────────
+    const MCP_URL = 'http://localhost:4000';
+
+    async function checkHealth() {
+      const dot = document.getElementById('serverStatus');
+      const txt = document.getElementById('serverStatusText');
+      const uptimeEl = document.getElementById('uptime');
+      try {
+        const r = await fetch(`${MCP_URL}/health`, { signal: AbortSignal.timeout(3000) });
+        const d = await r.json();
+        dot.style.background = '#22c55e';
+        txt.textContent = 'Server Online';
+        uptimeEl.textContent = `${d.uptime}s`;
+        loadSessions();
+      } catch {
+        dot.style.background = '#ef4444';
+        txt.textContent = 'Server Offline';
+        uptimeEl.textContent = '—';
+      }
+    }
+    checkHealth();
+    setInterval(checkHealth, 10_000);
+
+    // ─── Load active sessions ──────────────────────────────────────────────────
+    async function loadSessions() {
+      try {
+        const r = await fetch(`${MCP_URL}/sessions`);
+        const d = await r.json();
+        document.getElementById('sessionCount').textContent = d.sessions.length;
+      } catch { /* offline */ }
+    }
+
+    // ─── Stats counters ────────────────────────────────────────────────────────
+    let execTotal = parseInt(localStorage.getItem('mcp_exec') || '0');
+    let successTotal = parseInt(localStorage.getItem('mcp_success') || '0');
+    document.getElementById('execCount').textContent = execTotal;
+    document.getElementById('successCount').textContent = successTotal;
+
+    function bumpStats(success) {
+      execTotal++;
+      if (success) successTotal++;
+      localStorage.setItem('mcp_exec', execTotal);
+      localStorage.setItem('mcp_success', successTotal);
+      document.getElementById('execCount').textContent = execTotal;
+      document.getElementById('successCount').textContent = successTotal;
+    }
+
+    // ─── Quick Tester ──────────────────────────────────────────────────────────
+    document.getElementById('runAutomation').addEventListener('click', async () => {
+      const btn = document.getElementById('runAutomation');
+      const resultBox = document.getElementById('automationResult');
+
+      let steps;
+      try {
+        steps = JSON.parse(document.getElementById('testSteps').value);
+      } catch {
+        resultBox.className = 'result-box result-error';
+        resultBox.textContent = '❌ Invalid JSON in steps field';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Running...';
+      resultBox.className = 'result-box result-loading';
+      resultBox.textContent = 'Sending to MCP server...';
+
+      const payload = {
+        action: document.getElementById('testAction').value || 'test',
+        url: document.getElementById('testUrl').value,
+        steps,
+        headed: document.getElementById('headedMode').checked,
+        video: document.getElementById('videoMode').checked,
+        liveView: document.getElementById('liveView').checked,
+        trace: document.getElementById('traceMode').checked,
+        screenshot: true,
+      };
+
+      if (payload.liveView) {
+        document.getElementById('liveViewContainer').classList.remove('hidden');
+      }
+
+      try {
+        const r = await fetch(`${MCP_URL}/execute`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await r.json();
+        const isOk = data.status === 'success' || data.status === 'partial';
+        bumpStats(data.status === 'success');
+
+        resultBox.className = `result-box ${isOk ? 'result-success' : 'result-error'}`;
+        let html = `<strong>${isOk ? '✅' : '❌'} ${data.status.toUpperCase()}</strong> — ${data.durationMs}ms<br/>`;
+        html += '<ul>' + data.logs.map(l => `<li>[${l.status}] ${l.label || l.type} (${l.durationMs}ms)</li>`).join('') + '</ul>';
+        if (data.artifacts?.screenshot) {
+          html += `<img src="data:image/png;base64,${data.artifacts.screenshot}" alt="Screenshot" class="result-screenshot" />`;
+        }
+        if (data.artifacts?.trace) {
+          html += `<div style="margin-top:10px; color:var(--cyan); font-size:0.75rem;">Trace stored: ${data.artifacts.trace}</div>`;
+        }
+        resultBox.innerHTML = html;
+        addLog(`Automation "${payload.action}" → ${data.status} (${data.durationMs}ms)`);
+        
+        // Hide live view after a short delay
+        setTimeout(() => {
+          document.getElementById('liveViewContainer').classList.add('hidden');
+        }, 3000);
+
+      } catch (err) {
+        resultBox.className = 'result-box result-error';
+        resultBox.textContent = `❌ MCP server unreachable: ${err.message}`;
+        addLog(`Automation failed: ${err.message}`, 'error');
+        bumpStats(false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '▶ Run Automation';
+      }
+    });
+
+    // ─── WebSocket Live Stream ──────────────────────────────────────────────────
+    document.addEventListener('mcp:event', (e) => {
+      const data = e.detail;
+      if (data.frame) {
+        const img = document.getElementById('liveViewImg');
+        img.src = `data:image/jpeg;base64,${data.frame}`;
+        
+        if (data.label) {
+          document.getElementById('liveStatus').textContent = `LIVE: ${data.label}`;
+        }
+      }
+    });
+
+    // ─── Feedback form ─────────────────────────────────────────────────────────
+    document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resultBox = document.getElementById('feedbackResult');
+      const btn = document.getElementById('submitFeedback');
+
+      btn.disabled = true;
+      await new Promise(r => setTimeout(r, 600));
+
+      const name = document.getElementById('feedbackName').value;
+      const email = document.getElementById('feedbackEmail').value;
+      const rating = document.getElementById('feedbackRating').value;
+      const text = document.getElementById('feedbackText').value;
+
+      resultBox.className = 'result-box result-success';
+      resultBox.innerHTML = `✅ Thanks <strong>${name || 'User'}</strong>! Feedback submitted.<br/>
+        Email: ${email || '—'} | Rating: ${'⭐'.repeat(parseInt(rating) || 3)}`;
+
+      addLog(`Feedback submitted by ${name || 'User'} (rating: ${rating})`);
+      btn.disabled = false;
+      e.target.reset();
+    });
+
+    // ─── Activity log ──────────────────────────────────────────────────────────
+    function addLog(msg, type = 'info') {
+      const container = document.getElementById('logEntries');
+      const empty = container.querySelector('.log-empty');
+      if (empty) empty.remove();
+
+      const entry = document.createElement('div');
+      entry.className = `log-entry log-${type}`;
+      entry.innerHTML = `<span class="log-time">${new Date().toLocaleTimeString()}</span> ${msg}`;
+      container.prepend(entry);
+    }
+
+    document.getElementById('clearLog').addEventListener('click', () => {
+      const container = document.getElementById('logEntries');
+      container.innerHTML = '<p class="log-empty">Log cleared.</p>';
+    });
+
+    // ─── Logout ───────────────────────────────────────────────────────────────
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('mcp_user');
+      window.location.href = '/login';
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

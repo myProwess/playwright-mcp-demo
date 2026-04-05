@@ -1,0 +1,39 @@
+{
+  "name": "playwright-mcp-server",
+  "version": "1.0.0",
+  "description": "Playwright MCP Server — AI Automation Bridge for Claude, ChatGPT, and GitHub Copilot",
+  "main": "dist/server/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only server/index.ts",
+    "demo": "node demo-app/server.js",
+    "test": "playwright test",
+    "lint": "eslint . --ext .ts",
+    "build:watch": "tsc --watch"
+  },
+  "dependencies": {
+    "express": "^4.18.3",
+    "playwright": "^1.44.0",
+    "zod": "^3.22.4",
+    "winston": "^3.13.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.3.1",
+    "uuid": "^10.0.0",
+    "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.12",
+    "@types/uuid": "^9.0.8",
+    "@types/ws": "^8.5.10",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.4.5"
+  },
+  "keywords": ["playwright", "mcp", "automation", "ai-agent", "browser", "testing"],
+  "author": "Playwright MCP Server",
+  "license": "MIT"
+}
